@@ -1,1 +1,7 @@
-cccc
+--Using Group Function
+
+SELECT 
+        AVG(SALARY), MAX(SALARY),
+        MIN(SALARY), SUM(SALARY)
+FROM    EMPLOYEES
+WHERE   JOB_ID LIKE '%REP%';
