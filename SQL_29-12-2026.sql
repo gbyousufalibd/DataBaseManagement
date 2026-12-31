@@ -110,3 +110,67 @@ SELECT
     
     
     
+    --SIR CLASS CODE
+    
+    
+    select lpad(salary,10, '*' ), last_name from hr.employees;
+
+select  last_name, concat(substr(last_name,1,3),'JEE') from hr.employees;
+
+select  
+    last_name, 
+    substr(last_name,length(last_name)-2,3) 
+from hr.employees;
+
+
+select MOD(14,3)
+from dual;
+
+
+select round(255.9285,2) from dual;
+
+SELECT SESSIONTIMEZONE, CURRENT_DATE FROM DUAL;
+
+select hire_date, sysdate - hire_date, 
+floor((sysdate - hire_date) / 365) as Year,
+floor(mod((sysdate - hire_date) , 365)/30) as Month ,
+floor(mod((sysdate - hire_date),30)) as Day 
+from employees;
+
+
+SELECT 
+    hire_date,
+    TRUNC(SYSDATE - hire_date) AS total_days,
+    TRUNC(MONTHS_BETWEEN(SYSDATE, hire_date) / 12) AS years,
+    TRUNC(MOD(MONTHS_BETWEEN(SYSDATE, hire_date), 12)) AS months,
+    TRUNC(SYSDATE - ADD_MONTHS(hire_date, TRUNC(MONTHS_BETWEEN(SYSDATE, hire_date)))) AS days
+FROM employees;
+
+
+
+SELECT 
+    hire_date,
+    months_between(sysdate, Hire_date),    
+    add_months(sysdate,5)    
+    from Employees;
+    
+    
+    select NEXT_DAY('29-Dec-26', 'Friday'), LAST_DAY('15-Feb-27')
+    from Dual;
+
+
+SELECT last_name,
+TO_CHAR(hire_date, 'fmYY month DD, Day')
+AS HIREDATE
+FROM employees;
+
+
+
+
+
+
+
+
+    
+    
+    

@@ -101,5 +101,50 @@ SALARY, SALARY*12,(SALARY*.10), hire_date
 FROM employees
 ORDER BY hire_date DESC;
 
+
+
+
+
+
+
+--SIR CLASS CODE
+
+Select Last_name, salary, commission_pct from employees
+where commission_pct is not null and salary  in(5000,8000,9500);
+
+
+Select Last_name, salary, commission_pct from employees
+where Last_name not like 'S%';
+
+
+Last_name, First_name, Full Name, Salary
+Who did not get any Commission?
+
+SELECT 
+last_name, 
+salary, 
+salary * 12 as  Annual_salary, 
+(salary *.10)*12+salary * 12 as "Bonus"
+FROM employees 
+order by Annual_salary desc;
+
+SELECT employee_id, first_name
+FROM employees
+ORDER BY employee_id;
+
+SELECT employee_id, first_name
+FROM employees
+ORDER BY employee_id
+FETCH FIRST 5 ROWS ONLY;
+
+SELECT employee_id, first_name
+FROM employees
+ORDER BY employee_id 
+OFFSET 10 ROWS FETCH NEXT 1 ROWS ONLY;
+
+
+Select 'Total = ' || sum(salary*12-salary) as "Total" from employees;
+
+
      
      

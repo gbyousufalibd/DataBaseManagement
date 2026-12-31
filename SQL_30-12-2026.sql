@@ -1,4 +1,4 @@
---    Using NVL Fucntion
+ --    Using NVL Fucntion
 -- NVL Fucntion with null
 select 
 
@@ -164,3 +164,76 @@ FROM employees;
      SYSDATE,
    FLOOR (MONTHS_BETWEEN(SYSDATE,HIRE_DATE) / 12) AS YEAR
     FROM EMPLOYEES;
+    
+    --SIR CLASS CODE
+    
+    Select commission_pct, nvl(commission_pct, 0)
+from employees;
+
+Select salary, commission_pct, salary * nvl(commission_pct, 'Hello') as Monthly_Commission
+from employees;
+
+SELECT last_name, salary, commission_pct,
+NVL2(commission_pct,'SAL+COMM', 'SALARY') income
+FROM employees;
+
+
+SELECT first_name, LENGTH(first_name) "expr1",
+last_name, LENGTH(last_name) "expr2",
+NULLIF(LENGTH(first_name), LENGTH(last_name)) result
+FROM employees;
+
+
+
+SELECT last_name, salary, commission_pct,
+
+COALESCE((salary+(commission_pct*salary)), salary+2000)"New Salary"
+FROM employees;
+
+
+
+SELECT last_name, job_id, salary,
+CASE job_id WHEN 'IT_PROG' THEN 1*salary
+WHEN 'ST_CLERK' THEN 1*salary
+WHEN 'SA_REP' THEN 1*salary
+ELSE salary*1.20 END as "REVISED_SALARY"
+FROM employees;
+
+select distinct(job_id)
+from employees;
+
+select job_id, min(salary), max(salary), AVG(salary),sum(salary), count(job_id)
+from employees
+GROUP BY job_id
+ORDER BY  max(salary);
+
+SELECT sum(salary)
+from employees;
+
+select first_name, last_name, salary
+from employees
+where salary > 10000
+ORDER BY salary desc;
+
+select * from employees
+where department_id in(50,80) and hire_date >'1-Jan-2005';
+
+
+
+select distinct(department_id)
+from employees
+ORDER BY 1;
+
+select first_name
+from employees
+where first_name like 'S_n%';
+
+
+select 
+employee_id, 
+hire_date, 
+floor(months_between(sysdate, hire_date) / 12) || ' Years'  as "Total Month"
+from employees;
+
+    
+    

@@ -49,3 +49,39 @@ FROM    employees
 GROUP BY department_id
 HAVING MAX(salary)>10000
 ORDER BY MAX (SALARY) DESC;
+
+
+
+
+
+
+
+--SIR CLASS CODE
+
+SELECT
+    first_name,
+    last_name, 
+    salary,
+    salary * .10 salay_per_annum,
+    Salary * .5, 
+    Employee_id,
+    PHONE_NUMBER   
+    from EMPLOYEES;
+    
+    
+Select commission_pct, 12*salary*commission_pct from employees;
+ 
+ 
+SELECT First_name ||' fdhg dh s '|| last_name, commission_pct comm
+FROM employees;
+
+select DISTINCT(first_name) from employees; 
+
+
+SELECT first_name, last_name, job_id, salary*12
+AS Yearly_Sal
+FROM employees; 
+
+
+ 
+ 

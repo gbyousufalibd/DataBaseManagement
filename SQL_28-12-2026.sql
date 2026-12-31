@@ -77,3 +77,33 @@ SUBSTR(last_name,2,3),
 LENGTH(first_name),
 INSTR(Lower(last_name), 'W')
 FROM employees;
+
+
+--SIR CLASS CODE
+
+SELECT employee_id, &Column_1,&Column_2, salary, department_id
+FROM employees
+WHERE employee_id = &employee_num  or salary = &Salary or First_name = '&Name';
+
+
+DEFINE mridul = 105
+SELECT employee_id, last_name, salary, department_id
+FROM employees
+WHERE employee_id = &mridul ;
+UNDEFINE mridul
+
+select initcap('sabbir') from employees;
+
+select concat(last_name, concat(' ',First_name)) from employees
+where lower(last_name) like 's%';
+
+
+select 
+first_name, 
+Last_name, 
+SUBSTR(Last_name, 2,3), 
+length(First_name), 
+INSTR(lower(last_name), 'w')
+from employees;
+
+
