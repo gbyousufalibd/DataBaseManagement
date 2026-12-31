@@ -1,0 +1,1 @@
+SELECT  LAST_NAME, SALARY, commission_pct FROM hr.employees

@@ -1,0 +1,2 @@
+SELECT  LAST_NAME, SALARY
+FROM employees;
